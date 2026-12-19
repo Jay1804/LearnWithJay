@@ -1,0 +1,32 @@
+# Runs LearnWithJay behind an existing Traefik (certresolver "mytlschallenge", network "n8n_default").
+# Needs a .env file next to this one - see .env.example (deploy values) and README.
+services:
+  learnwithjay:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_YOUTUBE_CHANNEL_URL: ${NEXT_PUBLIC_YOUTUBE_CHANNEL_URL}
+        NEXT_PUBLIC_FACEBOOK_URL: ${NEXT_PUBLIC_FACEBOOK_URL}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL}
+        NEXT_PUBLIC_BOOKING_URL: ${NEXT_PUBLIC_BOOKING_URL:-}
+    restart: always
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - ADMIN_SESSION_SECRET=${ADMIN_SESSION_SECRET}
+    volumes:
+      - ./data:/app/.data
+    networks: [web]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=n8n_default
+      - traefik.http.routers.lwj.rule=Host(`${APP_DOMAIN}`) || Host(`www.${APP_DOMAIN}`)
+      - traefik.http.routers.lwj.entrypoints=websecure
+      - traefik.http.routers.lwj.tls=true
+      - traefik.http.routers.lwj.tls.certresolver=mytlschallenge
+      - traefik.http.services.lwj.loadbalancer.server.port=3000
+
+networks:
+  web:
+    name: n8n_default
+    external: true
