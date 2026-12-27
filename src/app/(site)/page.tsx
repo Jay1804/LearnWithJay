@@ -79,7 +79,6 @@ export default async function Home() {
       <Section>
         <div className="flex flex-wrap items-end justify-between gap-4"><SectionHeading eyebrow="YouTube" title="Featured tutorials" /><Button href="/videos" variant="secondary" className="mb-10">All videos</Button></div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{videos.filter((v) => v.featured).slice(0, 3).map((v) => <VideoCard key={v.id} v={v} catName={names[v.category]} />)}</div>
-        <div className="mt-6"><SampleNote>Sample video entries. Add real YouTube IDs in src/data/videos.ts to embed your videos.</SampleNote></div>
       </Section>
 
       {/* Courses */}

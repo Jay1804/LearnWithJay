@@ -1,6 +1,9 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
+// Admin-managed content lives on disk at run time, so never serve pages prerendered at build time.
+export const dynamic = "force-dynamic";
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
