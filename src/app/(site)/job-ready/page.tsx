@@ -3,6 +3,7 @@ import { careerSteps } from "@/data/programs";
 import { getPrograms } from "@/lib/content";
 import { Button, PageHero, Section, SectionHeading, SampleNote, BookButton } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { JobReadyToolkit } from "@/components/JobReadyToolkit";
 import { CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = { title: "Job-Ready Training", description: "Career-focused programs with real-world projects, portfolio building, resume prep and mock interviews." };
@@ -11,7 +12,9 @@ export default async function Page() {
   const programs = await getPrograms();
   return (<>
     <PageHero eyebrow="Job-ready training" title="Practical skills for the job you want" subtitle="Real-world projects, assignments and interview practice, focused on implementation rather than theory." />
-    <Section>
+    <Section><JobReadyToolkit /></Section>
+    <Section className="!pt-0">
+      <SectionHeading eyebrow="Guided programs" title="Prefer to learn with guidance?" />
       <div className="mb-6"><SampleNote>Sample program details. Manage programs in the admin panel.</SampleNote></div>
       <div className="grid gap-6 md:grid-cols-2">
         {programs.map((p) => (
