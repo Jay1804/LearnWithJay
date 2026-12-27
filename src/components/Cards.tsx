@@ -26,7 +26,7 @@ export function CourseCard({ c, catName }: { c: Course; catName?: string }) {
       <p className="mt-2 flex-1 text-sm text-slate-600">{c.summary}</p>
       <div className="mt-4 flex items-center justify-between text-sm text-slate-500">
         <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" />{c.duration}</span>
-        <span className="font-semibold text-slate-900">{price ?? "Price coming soon"}</span>
+        <span className="font-semibold text-slate-900">{price ?? "Contact for price"}</span>
       </div>
       <Link href={`/courses/${c.slug}`} className="mt-4 inline-flex items-center justify-center rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">View course</Link>
     </div>
@@ -66,10 +66,8 @@ export function ResourceCard({ r, catName }: { r: Resource; catName?: string }) 
       <p className="mt-1 flex-1 text-sm text-slate-600">{r.description}</p>
       <p className="mt-2 text-xs text-slate-500">{catName ?? r.category} · {r.format}</p>
       {r.file ? (
-        <a href={r.file} download className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"><Download className="h-4 w-4" />Download</a>
-      ) : (
-        <span className="mt-4 inline-flex items-center justify-center rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-500">Coming soon</span>
-      )}
+        <a href={r.file} {...(r.file.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : { download: true })} className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">{r.file.startsWith("http") ? <>Open ↗</> : <><Download className="h-4 w-4" />Download</>}</a>
+      ) : null}
     </div>
   );
 }

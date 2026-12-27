@@ -47,7 +47,7 @@ export interface Video {
   publishedAt: string;
 }
 
-export type ResourceType = "PDF Notes" | "Excel" | "SQL Dataset" | "Python Notebook" | "Power BI" | "Interview PDF" | "Assignment";
+export type ResourceType = "PDF Notes" | "Excel" | "SQL Dataset" | "Python Notebook" | "Power BI" | "Interview PDF" | "Assignment" | "Cheat Sheet" | "Handbook" | "Exercise File" | "GitHub" | "Online Guide";
 
 export interface Resource {
   id: string;

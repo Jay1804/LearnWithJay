@@ -13,7 +13,8 @@ import type { Category, Course, InterviewQuestion, PracticeItem, Program, Projec
 export const getCategories = () => readCollection<Category>("categories", seedCategories);
 export const getCourses = () => readCollection<Course>("courses", seedCourses);
 export const getVideos = () => readCollection<Video>("videos", seedVideos);
-export const getResources = () => readCollection<Resource>("resources", seedResources);
+/** Public list: entries without a file or link are hidden (the admin panel still shows them). */
+export const getResources = async () => (await readCollection<Resource>("resources", seedResources)).filter((r) => r.file);
 export const getPracticeItems = () => readCollection<PracticeItem>("practice", seedPractice);
 export const getInterviewQuestions = () => readCollection<InterviewQuestion>("interview", seedInterview);
 export const getProjects = () => readCollection<Project>("projects", seedProjects);

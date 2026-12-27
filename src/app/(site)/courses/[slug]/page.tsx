@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
           <p className="text-sm text-slate-500">Course fee</p>
-          <p className="font-display text-3xl font-extrabold text-slate-900">{price ?? "Coming soon"}</p>
+          <p className="font-display text-3xl font-extrabold text-slate-900">{price ?? "Contact us"}</p>
           <div className="mt-5 flex flex-col gap-3">
             <Button href={enroll}>Enroll / request enrollment</Button>
             <Button href="/book-1on1" variant="secondary">Book a 1-on-1 to discuss</Button>
