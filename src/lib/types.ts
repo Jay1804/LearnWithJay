@@ -93,6 +93,13 @@ export interface InterviewQuestion {
   tags?: string[];
 }
 
+export interface Project {
+  id: string;
+  title: string;
+  summary: string;
+  url: string;
+}
+
 export interface Program {
   slug: string;
   title: string;

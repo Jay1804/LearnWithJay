@@ -3,7 +3,7 @@
  * so adding a field here is all that's needed to make it editable.
  * Shared by client and server: keep it free of server-only imports.
  */
-export type FieldType = "text" | "textarea" | "select" | "number" | "boolean" | "lines" | "modules" | "pairs" | "json" | "price" | "category" | "topic" | "file" | "date";
+export type FieldType = "text" | "textarea" | "select" | "number" | "boolean" | "lines" | "modules" | "pairs" | "json" | "price" | "category" | "topic" | "file" | "date" | "url";
 
 export interface Field {
   key: string; label: string; type: FieldType;
@@ -110,6 +110,14 @@ export const collections: CollectionDef[] = [
     ],
   },
   {
+    name: "projects", label: "Projects", singular: "project", keyField: "id", idPrefix: "pr", titleKey: "title", subtitleKey: "url", paths: ["/"],
+    fields: [
+      T("title", "Title", { required: true, max: 120 }),
+      { key: "summary", label: "Short description", type: "textarea", required: true, max: 300 },
+      { key: "url", label: "Project link", type: "url", required: true, max: 500, placeholder: "https://…", help: "Full address, starting with http:// or https://." },
+    ],
+  },
+  {
     name: "programs", label: "Job-ready programs", singular: "program", keyField: "slug", titleKey: "title", subtitleKey: "duration", paths: ["/", "/job-ready"],
     fields: [
       T("title", "Title", { required: true, max: 120 }),
@@ -146,6 +154,7 @@ export function validate(def: CollectionDef, input: Record<string, unknown>, cat
     let v: unknown;
     switch (f.type) {
       case "text": case "textarea": case "date": v = str(raw, f.type === "textarea" ? (f.max ?? 3000) : max); break;
+      case "url": v = str(raw, max); if (v && !/^https?:\/\/\S+$/i.test(v as string)) return { error: `${f.label}: must be a full http(s) URL.` }; break;
       case "file": v = str(raw, 500); if (v && !/^(\/(downloads|files)\/[\w.\- ()]+|https?:\/\/\S+)$/.test(v as string)) return { error: `${f.label}: must be an uploaded file or a full http(s) URL.` }; break;
       case "select": v = str(raw, 60); if (v && !f.options!.includes(v as string)) return { error: `${f.label}: invalid choice.` }; break;
       case "category": v = str(raw, 80); if (!categorySlugs.includes(v as string)) return { error: `${f.label}: unknown category.` }; break;

@@ -18,7 +18,7 @@ Unset values simply hide the related links; the Subscribe button stays disabled 
 
 ## Admin panel (`/admin`)
 Manage everything without touching code: courses, learning categories, YouTube videos, resources (with file upload), practice
-exercises, interview questions, job-ready programs, pricing, homepage featured flags, and student inquiries / enrollment / 1-on-1 requests.
+exercises, interview questions, job-ready programs, projects, pricing, homepage featured flags, and student inquiries / enrollment / 1-on-1 requests.
 
 1. Set in `.env.local` (admin stays **disabled** until both are set; there is no default password):
    ```

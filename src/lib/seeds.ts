@@ -6,7 +6,8 @@ import { resources } from "@/data/resources";
 import { practiceItems } from "@/data/practice";
 import { interviewQuestions } from "@/data/interview";
 import { programs } from "@/data/programs";
+import { projects } from "@/data/projects";
 
-const map: Record<string, unknown[]> = { categories, courses, videos, resources, practice: practiceItems, interview: interviewQuestions, programs };
+const map: Record<string, unknown[]> = { categories, courses, videos, resources, practice: practiceItems, interview: interviewQuestions, programs, projects };
 /** Seed data for a collection by name (typed loosely: admin handles generic records). */
 export const seedFor = (name: string) => (map[name] ?? []) as Record<string, unknown>[];
