@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategories, getCategory, getCourses, getVideos, getResources, getPracticeItems } from "@/lib/content";
 import { Badge, Button, PageHero, Section, SectionHeading, levelTone } from "@/components/ui";
@@ -33,21 +32,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         ))}
       </div>
     </Section>
-    <Section className="bg-white">
+    {cv.length > 0 && <Section className="bg-white">
       <SectionHeading title="Video tutorials" />
-      {cv.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cv.map((v) => <VideoCard key={v.id} v={v} catName={cat.name} />)}</div> : <p className="text-slate-500">Videos coming soon.</p>}
-    </Section>
-    <Section>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cv.map((v) => <VideoCard key={v.id} v={v} catName={cat.name} />)}</div>
+    </Section>}
+    {cc.length > 0 && <Section>
       <SectionHeading title="Recommended courses" />
-      {cc.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cc.map((c) => <CourseCard key={c.slug} c={c} catName={cat.name} />)}</div> : <p className="text-slate-500">Courses for this topic are coming soon. <Link className="text-brand-600 underline" href="/courses">Browse all courses</Link>.</p>}
-    </Section>
-    <Section className="bg-white">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cc.map((c) => <CourseCard key={c.slug} c={c} catName={cat.name} />)}</div>
+    </Section>}
+    {cr.length > 0 && <Section className="bg-white">
       <SectionHeading title="Notes & downloads" />
-      {cr.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cr.map((r) => <ResourceCard key={r.id} r={r} catName={cat.name} />)}</div> : <p className="text-slate-500">Resources coming soon.</p>}
-    </Section>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cr.map((r) => <ResourceCard key={r.id} r={r} catName={cat.name} />)}</div>
+    </Section>}
     <Section>
       <SectionHeading title="Practice exercises" />
-      {cp.length ? <ul className="grid gap-3 sm:grid-cols-2">{cp.map((p) => <li key={p.id} className="flex items-center justify-between rounded-xl bg-white p-4 ring-1 ring-slate-200"><span className="font-medium">{p.title}</span><Badge tone={levelTone(p.level)}>{p.level}</Badge></li>)}</ul> : <p className="text-slate-500">Exercises coming soon.</p>}
+      {cp.length ? <ul className="grid gap-3 sm:grid-cols-2">{cp.map((p) => <li key={p.id} className="flex items-center justify-between rounded-xl bg-white p-4 ring-1 ring-slate-200"><span className="font-medium">{p.title}</span><Badge tone={levelTone(p.level)}>{p.level}</Badge></li>)}</ul> : <p className="text-slate-500">Browse all exercises in the Practice Zone.</p>}
       <div className="mt-5"><Button href="/practice">Open Practice Zone</Button></div>
     </Section>
     <Section dark>
