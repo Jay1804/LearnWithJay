@@ -1,0 +1,44 @@
+[
+ {
+  "q": "How much does each region sell, and what share of the total is it?",
+  "skill": "GROUP BY, window total",
+  "sql": "SELECT region,\n       SUM(quantity * unit_price) AS revenue,\n       ROUND(100.0 * SUM(quantity * unit_price) / SUM(SUM(quantity * unit_price)) OVER (), 1) AS share_pct\nFROM orders\nGROUP BY region\nORDER BY revenue DESC;",
+  "finding": "South leads with 27% and West trails with 22.5%. No region dominates, so growth has to come from all four."
+ },
+ {
+  "q": "Which product earns the most in each category?",
+  "skill": "CTE, RANK with PARTITION BY",
+  "sql": "WITH p AS (\n    SELECT category, product, SUM(quantity * unit_price) AS revenue\n    FROM orders\n    GROUP BY category, product\n)\nSELECT category, product, revenue\nFROM (SELECT *, RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rk FROM p)\nWHERE rk = 1\nORDER BY revenue DESC;",
+  "finding": "Laptop, Desk and Pen Set lead their categories. Laptop alone is ₹40.7 lakh of ₹83.4 lakh."
+ },
+ {
+  "q": "How does revenue change month to month?",
+  "skill": "LAG window function",
+  "sql": "WITH m AS (\n    SELECT strftime('%Y-%m', order_date) AS month, SUM(quantity * unit_price) AS revenue\n    FROM orders\n    GROUP BY month\n)\nSELECT month, revenue,\n       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS change_pct\nFROM m\nORDER BY month;",
+  "finding": "Revenue swings sharply, from a 231.5% rise in February to a 64.7% fall in March. One month should not be read as a trend."
+ },
+ {
+  "q": "Which customers bring in most of the revenue?",
+  "skill": "Running total",
+  "sql": "WITH c AS (\n    SELECT customer, SUM(quantity * unit_price) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue,\n       ROUND(100.0 * SUM(revenue) OVER (ORDER BY revenue DESC, customer) / SUM(revenue) OVER (), 1) AS cumulative_pct\nFROM c\nORDER BY revenue DESC, customer;",
+  "finding": "The top five customers give 64.7% of revenue. Losing even one of them would be noticeable."
+ },
+ {
+  "q": "What is the profit and margin by supplier?",
+  "skill": "JOIN, calculated margin",
+  "sql": "SELECT p.supplier,\n       SUM(o.quantity * o.unit_price) AS revenue,\n       SUM(o.quantity * (o.unit_price - p.cost)) AS profit,\n       ROUND(100.0 * SUM(o.quantity * (o.unit_price - p.cost)) / SUM(o.quantity * o.unit_price), 1) AS margin_pct\nFROM orders o\nJOIN products p ON o.product = p.product\nGROUP BY p.supplier\nORDER BY profit DESC;",
+  "finding": "Zenith brings the most profit but the lowest margin (20.6%). Orbit has the highest margin (43.3%) on very small sales."
+ },
+ {
+  "q": "Which regions reached their sales target?",
+  "skill": "LEFT JOIN, CASE",
+  "sql": "SELECT r.region, r.manager, r.target,\n       SUM(o.quantity * o.unit_price) AS revenue,\n       CASE WHEN SUM(o.quantity * o.unit_price) >= r.target THEN 'Met' ELSE 'Missed' END AS status\nFROM regions r\nLEFT JOIN orders o ON o.region = r.region\nGROUP BY r.region, r.manager, r.target\nORDER BY revenue DESC;",
+  "finding": "North and East met their targets. South sold the most but still missed, because its target is the highest."
+ },
+ {
+  "q": "How are orders spread across value bands?",
+  "skill": "CASE bucketing",
+  "sql": "SELECT CASE WHEN quantity * unit_price < 5000 THEN '1. Under 5,000'\n            WHEN quantity * unit_price < 50000 THEN '2. 5,000 to 49,999'\n            ELSE '3. 50,000 and above' END AS band,\n       COUNT(*) AS orders,\n       SUM(quantity * unit_price) AS revenue\nFROM orders\nGROUP BY band\nORDER BY band;",
+  "finding": "48 orders of ₹50,000 and above make ₹65.9 lakh, about 79% of revenue. 66 small orders add under 1%."
+ }
+]

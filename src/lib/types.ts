@@ -107,6 +107,8 @@ export interface Project {
   summary: string;
   why?: string;
   url: string;
+  /** Heading the project is listed under on the homepage. */
+  group?: string;
   /** Case study, all optional. A project with a `problem` gets a case study page. */
   problem?: string;
   solution?: string;

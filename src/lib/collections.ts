@@ -119,6 +119,7 @@ export const collections: CollectionDef[] = [
       { key: "summary", label: "Purpose of the project", type: "textarea", required: true, max: 300 },
       { key: "why", label: "Why it is built", type: "textarea", required: true, max: 500 },
       { key: "url", label: "Project link", type: "url", required: true, max: 500, placeholder: "https://…", help: "Full address, starting with http:// or https://." },
+      T("group", "Group heading", { max: 60, placeholder: "e.g. Data analysis and data science" }),
       { key: "problem", label: "Case study: real-world problem", type: "textarea", max: 1500, help: "Filling this in adds a case study page for the project." },
       { key: "solution", label: "Case study: solution", type: "textarea", max: 1500 },
       { key: "features", label: "Key features", type: "lines", help: "One per line." },

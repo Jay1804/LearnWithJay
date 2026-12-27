@@ -9,6 +9,8 @@ import { CategoryCard, CourseCard, ResourceCard, VideoCard } from "@/components/
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
+const OTHER = "Apps and tools";
+
 export default async function Home() {
   const [categories, courses, videos, resources, programs, projects, faqs] = await Promise.all([getCategories(), getCourses(), getVideos(), getResources(), getPrograms(), getProjects(), getFaqs()]);
   const names = nameMap(categories);
@@ -97,8 +99,11 @@ export default async function Home() {
       {/* Projects */}
       <Section dark id="live-projects" className="scroll-mt-16">
         <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle="Working projects you can open and try right now." />
+        {[...new Set(projects.map((p) => p.group || OTHER))].sort((a, b) => Number(a === OTHER) - Number(b === OTHER)).map((group) => (
+        <div key={group} className="mt-8 first-of-type:mt-0">
+        <h3 className="mb-4 font-display text-xl font-bold text-white">{group}</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
+          {projects.filter((p) => (p.group || OTHER) === group).map((p) => (
             <article key={p.id} className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60">
               <p className="text-xs font-semibold uppercase text-gold-400">Live project</p>
               <dl className="mt-2 space-y-3 text-sm text-slate-300">
@@ -114,6 +119,8 @@ export default async function Home() {
             </article>
           ))}
         </div>
+        </div>
+        ))}
         <div className="mt-8"><Button href="/practice" variant="gold">Open the Practice Zone</Button></div>
       </Section>
 
