@@ -99,7 +99,15 @@ export default async function Home() {
         <SectionHeading dark eyebrow="Practical projects" title="Build things that matter" subtitle={`${practiceItems.length} practice exercises and real-world projects across every category.`} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60 transition hover:-translate-y-1 hover:bg-white/15"><p className="text-xs font-semibold uppercase text-gold-400">Live project</p><h3 className="mt-1 font-display font-bold">{p.title}</h3><p className="mt-1 text-sm text-slate-300">{p.summary}</p><p className="mt-3 text-sm font-semibold text-gold-400">Try it live ↗</p></a>
+            <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60 transition hover:-translate-y-1 hover:bg-white/15">
+              <p className="text-xs font-semibold uppercase text-gold-400">Live project</p>
+              <dl className="mt-2 space-y-3 text-sm text-slate-300">
+                <div><dt className="text-xs font-semibold uppercase text-slate-400">Project name</dt><dd className="font-display text-base font-bold text-white">{p.title}</dd></div>
+                <div><dt className="text-xs font-semibold uppercase text-slate-400">Purpose of the project</dt><dd>{p.summary}</dd></div>
+                {p.why && <div><dt className="text-xs font-semibold uppercase text-slate-400">Why it is built</dt><dd>{p.why}</dd></div>}
+              </dl>
+              <span className="mt-4 break-all text-sm font-semibold text-gold-400 underline">{p.url} ↗</span>
+            </a>
           ))}
           {categories.slice(0, 6).flatMap((c) => c.projects.slice(0, 1).map((p) => (
             <div key={p.title} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"><p className="text-xs font-semibold uppercase text-gold-400">{c.name}</p><h3 className="mt-1 font-display font-bold">{p.title}</h3><p className="mt-1 text-sm text-slate-300">{p.summary}</p></div>
