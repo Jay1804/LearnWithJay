@@ -107,6 +107,14 @@ export interface Project {
   summary: string;
   why?: string;
   url: string;
+  /** Case study, all optional. A project with a `problem` gets a case study page. */
+  problem?: string;
+  solution?: string;
+  features?: string[];
+  stack?: { title: string; summary: string }[];
+  architecture?: string[];
+  sdlc?: { title: string; summary: string }[];
+  improvements?: string[];
 }
 
 export interface Faq {

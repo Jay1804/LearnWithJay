@@ -119,6 +119,13 @@ export const collections: CollectionDef[] = [
       { key: "summary", label: "Purpose of the project", type: "textarea", required: true, max: 300 },
       { key: "why", label: "Why it is built", type: "textarea", required: true, max: 500 },
       { key: "url", label: "Project link", type: "url", required: true, max: 500, placeholder: "https://…", help: "Full address, starting with http:// or https://." },
+      { key: "problem", label: "Case study: real-world problem", type: "textarea", max: 1500, help: "Filling this in adds a case study page for the project." },
+      { key: "solution", label: "Case study: solution", type: "textarea", max: 1500 },
+      { key: "features", label: "Key features", type: "lines", help: "One per line." },
+      { key: "stack", label: "Tech stack", type: "pairs", help: "One per line: Layer | Technologies" },
+      { key: "architecture", label: "How it works", type: "lines", help: "One step per line, in order." },
+      { key: "sdlc", label: "SDLC", type: "pairs", help: "One per line: Phase | What was done" },
+      { key: "improvements", label: "Next improvements", type: "lines" },
     ],
   },
   {

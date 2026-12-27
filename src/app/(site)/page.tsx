@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BookOpen, Download, PlayCircle, Dumbbell } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getCategories, getCourses, getVideos, getResources, getPrograms, getProjects, getFaqs, nameMap } from "@/lib/content";
@@ -98,15 +99,19 @@ export default async function Home() {
         <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle="Working projects you can open and try right now." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60 transition hover:-translate-y-1 hover:bg-white/15">
+            <article key={p.id} className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60">
               <p className="text-xs font-semibold uppercase text-gold-400">Live project</p>
               <dl className="mt-2 space-y-3 text-sm text-slate-300">
                 <div><dt className="text-xs font-semibold uppercase text-slate-400">Project name</dt><dd className="font-display text-base font-bold text-white">{p.title}</dd></div>
                 <div><dt className="text-xs font-semibold uppercase text-slate-400">Purpose of the project</dt><dd>{p.summary}</dd></div>
                 {p.why && <div><dt className="text-xs font-semibold uppercase text-slate-400">Why it is built</dt><dd>{p.why}</dd></div>}
               </dl>
-              <span className="mt-4 break-all text-sm font-semibold text-gold-400 underline">{p.url} ↗</span>
-            </a>
+              {!!p.stack?.length && <ul aria-label="Tech stack" className="mt-3 flex flex-wrap gap-1">{[...new Set(p.stack.flatMap((x) => x.summary.split(",")).map((t) => t.split("(")[0].trim()))].slice(0, 4).map((t) => <li key={t} className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-slate-200">{t}</li>)}</ul>}
+              <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gold-400 px-3 py-2 text-sm font-semibold text-ink-900 hover:bg-gold-500">Open live ↗</a>
+                {p.problem && <Link href={`/projects/case-study/${p.id}`} className="rounded-lg px-3 py-2 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-white/10">Case study</Link>}
+              </div>
+            </article>
           ))}
         </div>
         <div className="mt-8"><Button href="/practice" variant="gold">Open the Practice Zone</Button></div>
