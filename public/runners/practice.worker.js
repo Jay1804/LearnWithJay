@@ -16,7 +16,8 @@ async function loadSql() {
   const SQL = await initSqlJs({ locateFile: (f) => SQLJS + f });
   const db = new SQL.Database();
   db.run((await fetchText("/downloads/practice_setup.sql")));
-  for (const [table, file] of [["orders", "sales_sample.csv"], ["employees", "employees_sample.csv"]]) {
+  db.run("CREATE TABLE products (product TEXT, supplier TEXT, cost INT); CREATE TABLE regions (region TEXT, manager TEXT, target INT);");
+  for (const [table, file] of [["orders", "sales_sample.csv"], ["employees", "employees_sample.csv"], ["products", "products.csv"], ["regions", "regions.csv"]]) {
     const [head, ...lines] = (await fetchText("/downloads/" + file)).trim().split(/\r?\n/);
     const stmt = db.prepare(`INSERT INTO ${table} VALUES (${head.split(",").map(() => "?").join(",")})`);
     for (const line of lines) stmt.run(line.split(",").map((v) => (v === "" ? null : isNaN(Number(v)) ? v : Number(v))));
@@ -63,6 +64,20 @@ async function runSql({ code, solution }) {
   return out;
 }
 
+/** Excel questions: the learner types the result; compare it with the value computed from the same data. */
+async function runValue({ answer, answerSql }) {
+  const env = await (sqlReady ??= loadSql());
+  postMessage({ type: "ready" });
+  const expected = query(env, answerSql).values.map((r) => r[0]);
+  if (typeof expected[0] === "number" && expected.length === 1) {
+    const got = Number(String(answer).replace(/[,₹$\s]/g, ""));
+    return { correct: String(answer).trim() !== "" && Math.abs(got - expected[0]) <= 0.5 };
+  }
+  const words = (v) => [...new Set(v.map((x) => String(x).trim().toLowerCase()).filter(Boolean))].sort().join("|");
+  const correct = words(String(answer).split(/[,\n;]/)) === words(expected);
+  return { correct, message: correct || expected.length === 1 ? undefined : "List every item, separated by commas." };
+}
+
 // ---------- Python ----------
 let pyReady;
 async function loadPy() {
@@ -97,6 +112,6 @@ async function runPython({ code, tests }) {
 
 onmessage = async (event) => {
   const msg = event.data;
-  try { postMessage({ type: "result", ...(await (msg.lang === "sql" ? runSql(msg) : runPython(msg))) }); }
+  try { postMessage({ type: "result", ...(await (msg.lang === "sql" ? runSql(msg) : msg.lang === "value" ? runValue(msg) : runPython(msg))) }); }
   catch (e) { postMessage({ type: "result", error: lastLine(e), correct: msg.check ? false : undefined }); }
 };

@@ -5,9 +5,9 @@ import { Check, Play, RotateCcw } from "lucide-react";
 type Result = { columns?: string[]; rows?: unknown[][]; total?: number; stdout?: string; error?: string; correct?: boolean; message?: string };
 const LIMIT_MS = { sql: 10_000, python: 20_000 };
 
-export function CodeRunner({ lang, code, starter, solution, tests, onChange, onCorrect }: {
+export function CodeRunner({ lang, code, starter, solution, tests, onChange, onChecked }: {
   lang: "sql" | "python"; code: string; starter: string; solution?: string; tests?: string;
-  onChange: (v: string) => void; onCorrect: () => void;
+  onChange: (v: string) => void; onChecked: (correct: boolean) => void;
 }) {
   const worker = useRef<Worker | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -22,7 +22,7 @@ export function CodeRunner({ lang, code, starter, solution, tests, onChange, onC
     setResult(null);
     setStatus(worker.current ? "Running…" : lang === "sql" ? "Loading the SQL engine…" : "Loading Python (the first run can take a little while)…");
     const w = (worker.current ??= new Worker("/runners/practice.worker.js"));
-    const finish = (r: Result) => { clearTimeout(timer.current); setStatus(""); setResult(r); if (check && r.correct) onCorrect(); };
+    const finish = (r: Result) => { clearTimeout(timer.current); setStatus(""); setResult(r); if (check && r.correct !== undefined) onChecked(r.correct); };
     // generous limit while downloading; the strict one starts when the engine reports ready
     clearTimeout(timer.current);
     timer.current = setTimeout(() => { stop(); finish({ error: "The engine took too long to load. Check your internet connection and try again." }); }, 90_000);
@@ -61,7 +61,7 @@ export function CodeRunner({ lang, code, starter, solution, tests, onChange, onC
         <span className="text-xs text-slate-500">{status || "Ctrl + Enter to run"}</span>
       </div>
       <div aria-live="polite">
-        {result?.correct === true && <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">✅ Correct! Marked as completed.</p>}
+        {result?.correct === true && <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">✅ Correct!</p>}
         {result?.correct === false && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">❌ Not yet. {result.message}</p>}
         {result?.error && <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-red-50 p-3 text-sm text-red-800">{result.error}</pre>}
         {result?.stdout && <pre className="mt-3 max-h-64 overflow-auto rounded-xl bg-slate-100 p-3 text-sm text-slate-800">{result.stdout}</pre>}

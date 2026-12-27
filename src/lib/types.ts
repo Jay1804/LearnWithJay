@@ -80,6 +80,8 @@ export interface PracticeItem {
   steps?: string[];
   /** Python assert statements used by "Check answer". SQL compares with the solution instead. */
   tests?: string;
+  /** Computes the expected value for questions answered by typing a result (Excel topic sets). */
+  answerSql?: string;
   /** Related YouTube video. */
   videoId?: string; // /downloads/...
   starter?: string; // starter code
