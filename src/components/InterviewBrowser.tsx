@@ -32,7 +32,7 @@ export function InterviewBrowser({ questions, categories }: { questions: Intervi
                 </span>
                 <ChevronDown className={`mt-1 h-5 w-5 shrink-0 text-slate-400 transition ${open === x.id ? "rotate-180" : ""}`} />
               </button>
-              {open === x.id && <div className="border-t border-slate-100 p-4 text-sm leading-relaxed text-slate-700">{x.answer}</div>}
+              {open === x.id && <div className="whitespace-pre-line border-t border-slate-100 p-4 text-sm leading-relaxed text-slate-700">{x.answer}</div>}
             </li>
           ))}
         </ul>
