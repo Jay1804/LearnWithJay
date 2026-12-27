@@ -1,4 +1,4 @@
--- SQL sales analysis project. Run practice_setup.sql first, then load products.csv and regions.csv.
+-- SQL sales analysis project. Run sales_analysis_setup.sql first: it creates the tables and data.
 
 -- 1. How much does each region sell, and what share of the total is it?
 -- Finding: South leads with 27% and West trails with 22.5%. No region dominates, so growth has to come from all four.
