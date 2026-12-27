@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { BookOpen, Download, PlayCircle, Dumbbell } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCategories, getCourses, getVideos, getResources, getPrograms, getPracticeItems, getProjects, getFaqs, nameMap } from "@/lib/content";
+import { getCategories, getCourses, getVideos, getResources, getPrograms, getProjects, getFaqs, nameMap } from "@/lib/content";
 import { testimonials } from "@/data/testimonials";
 import { Button, Container, Section, SectionHeading, SubscribeButton, BookButton, SampleNote } from "@/components/ui";
 import { CategoryCard, CourseCard, ResourceCard, VideoCard } from "@/components/Cards";
@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
 export default async function Home() {
-  const [categories, courses, videos, resources, programs, practiceItems, projects, faqs] = await Promise.all([getCategories(), getCourses(), getVideos(), getResources(), getPrograms(), getPracticeItems(), getProjects(), getFaqs()]);
+  const [categories, courses, videos, resources, programs, projects, faqs] = await Promise.all([getCategories(), getCourses(), getVideos(), getResources(), getPrograms(), getProjects(), getFaqs()]);
   const names = nameMap(categories);
   return (
     <>
@@ -95,7 +95,7 @@ export default async function Home() {
 
       {/* Projects */}
       <Section dark id="live-projects" className="scroll-mt-16">
-        <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle={`${practiceItems.length} practice exercises and real-world projects across every category.`} />
+        <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle="Working projects you can open and try right now." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60 transition hover:-translate-y-1 hover:bg-white/15">
@@ -108,9 +108,6 @@ export default async function Home() {
               <span className="mt-4 break-all text-sm font-semibold text-gold-400 underline">{p.url} ↗</span>
             </a>
           ))}
-          {categories.slice(0, 6).flatMap((c) => c.projects.slice(0, 1).map((p) => (
-            <div key={p.title} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"><p className="text-xs font-semibold uppercase text-gold-400">{c.name}</p><h3 className="mt-1 font-display font-bold">{p.title}</h3><p className="mt-1 text-sm text-slate-300">{p.summary}</p></div>
-          )))}
         </div>
         <div className="mt-8"><Button href="/practice" variant="gold">Open the Practice Zone</Button></div>
       </Section>
