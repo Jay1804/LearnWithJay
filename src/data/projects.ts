@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/types";
 
-/** Initial projects, used until the first change in Admin > Projects. */
+/** Initial projects, used until the first change in Admin > Live Projects. */
 export const projects: Project[] = [
   {
     id: "pr-lekhee",

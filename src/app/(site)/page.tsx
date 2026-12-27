@@ -96,7 +96,7 @@ export default async function Home() {
 
       {/* Projects */}
       <Section dark>
-        <SectionHeading dark eyebrow="Practical projects" title="Build things that matter" subtitle={`${practiceItems.length} practice exercises and real-world projects across every category.`} />
+        <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle={`${practiceItems.length} practice exercises and real-world projects across every category.`} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="flex flex-col rounded-2xl bg-white/10 p-5 ring-1 ring-gold-400/60 transition hover:-translate-y-1 hover:bg-white/15">

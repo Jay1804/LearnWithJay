@@ -110,7 +110,7 @@ export const collections: CollectionDef[] = [
     ],
   },
   {
-    name: "projects", label: "Projects", singular: "project", keyField: "id", idPrefix: "pr", titleKey: "title", subtitleKey: "url", paths: ["/"],
+    name: "projects", label: "Live Projects", singular: "live project", keyField: "id", idPrefix: "pr", titleKey: "title", subtitleKey: "url", paths: ["/"],
     fields: [
       T("title", "Project name", { required: true, max: 120 }),
       { key: "summary", label: "Purpose of the project", type: "textarea", required: true, max: 300 },
