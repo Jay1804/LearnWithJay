@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { careerSteps } from "@/data/programs";
 import { getPrograms } from "@/lib/content";
+import { formatPrice } from "@/lib/format";
+import { siteConfig } from "@/config/site";
 import { Button, PageHero, Section, SectionHeading, SampleNote, BookButton } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { JobReadyToolkit } from "@/components/JobReadyToolkit";
@@ -21,10 +23,11 @@ export default async function Page() {
           <div key={p.slug} className="rounded-2xl border border-slate-200 bg-white p-7">
             <Icon name={p.icon} className="h-9 w-9 text-brand-600" />
             <h3 className="mt-3 font-display text-xl font-bold text-slate-900">{p.title}</h3>
-            <p className="text-sm text-slate-500">{p.duration}</p>
+            <p className="text-sm text-slate-500">{p.duration} · Paid program</p>
+            <p className="mt-2 font-display text-2xl font-extrabold text-slate-900">{formatPrice(p.price, siteConfig.currencyLocale) ?? "Contact us for the fee"}</p>
             <p className="mt-3 text-slate-600">{p.summary}</p>
             <ul className="mt-4 space-y-2">{p.highlights.map((h) => <li key={h} className="flex gap-2 text-sm text-slate-700"><CheckCircle2 className="h-5 w-5 shrink-0 text-brand-600" />{h}</li>)}</ul>
-            <div className="mt-5"><Button href={`/contact?type=enrollment`}>Request enrollment</Button></div>
+            <div className="mt-5"><Button href={p.enrollUrl || `/contact?type=enrollment&course=${p.slug}`}>{p.enrollUrl ? "Enroll and pay" : "Request enrollment"}</Button></div>
           </div>
         ))}
       </div>

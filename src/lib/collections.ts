@@ -144,6 +144,8 @@ export const collections: CollectionDef[] = [
       T("icon", "Icon", { required: true, help: "e.g. briefcase, target, layers" }),
       { key: "summary", label: "Summary", type: "textarea", required: true, max: 600 },
       { key: "highlights", label: "Highlights", type: "lines" },
+      { key: "price", label: "Fee", type: "price", help: "Leave the amount empty to show “Contact us for the fee”." },
+      { key: "enrollUrl", label: "Payment link", type: "url", max: 500, placeholder: "https://rzp.io/…", help: "Your Razorpay or Stripe payment page. Empty = students send an enrolment request." },
     ],
   },
 ];

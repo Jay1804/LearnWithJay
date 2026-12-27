@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container, PageHero, SampleNote } from "@/components/ui";
-import { getCourses } from "@/lib/content";
+import { getCourses, getPrograms } from "@/lib/content";
 import { ContactForm } from "@/components/ContactForm";
 import { SocialLinks } from "@/components/Footer";
 
@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: "Contact", description: "Get in touch
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string; course?: string }> }) {
   const sp = await searchParams;
-  const courses = (await getCourses()).map((c) => ({ slug: c.slug, title: c.title }));
+  // enrolment requests can be for a course or a job-ready program
+  const courses = [...await getCourses(), ...await getPrograms()].map((c) => ({ slug: c.slug, title: c.title }));
   const type = ["general", "enrollment", "one-on-one", "collaboration"].includes(sp.type ?? "") ? sp.type! : "general";
   return (<>
     <PageHero eyebrow="Contact" title="Get in touch" subtitle="Questions, enrollment requests or collaborations. We'd love to hear from you." />

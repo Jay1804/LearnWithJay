@@ -132,4 +132,8 @@ export interface Program {
   duration: string;
   icon: string;
   highlights: string[];
+  /** Fee shown on the Job-Ready page. Empty = learners are asked to contact you. */
+  price?: { amount: number; currency: string; originalAmount?: number } | null;
+  /** Payment page (Razorpay, Stripe…). Empty = enrolment request form. */
+  enrollUrl?: string;
 }
