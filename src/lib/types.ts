@@ -109,6 +109,12 @@ export interface Project {
   url: string;
 }
 
+export interface Faq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface Program {
   slug: string;
   title: string;

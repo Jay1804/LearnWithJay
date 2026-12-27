@@ -122,6 +122,13 @@ export const collections: CollectionDef[] = [
     ],
   },
   {
+    name: "faqs", label: "FAQs", singular: "question", keyField: "id", idPrefix: "f", titleKey: "question", paths: ["/"],
+    fields: [
+      T("question", "Question", { required: true, max: 200 }),
+      { key: "answer", label: "Answer", type: "textarea", required: true, max: 1500 },
+    ],
+  },
+  {
     name: "programs", label: "Job-ready programs", singular: "program", keyField: "slug", titleKey: "title", subtitleKey: "duration", paths: ["/", "/job-ready"],
     fields: [
       T("title", "Title", { required: true, max: 120 }),

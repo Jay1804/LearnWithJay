@@ -35,7 +35,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-white/10 bg-ink-900 xl:hidden" aria-label="Mobile">
           <Container className="flex flex-col py-3">
-            {[...siteConfig.nav, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => (
+            {[...siteConfig.nav, { href: "/#faq", label: "FAQ" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={`rounded-lg px-3 py-3 text-base font-medium ${active(n.href) ? "bg-white/10 text-white" : "text-slate-300"}`}>{n.label}</Link>
             ))}
           </Container>

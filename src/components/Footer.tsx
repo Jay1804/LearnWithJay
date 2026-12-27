@@ -36,7 +36,7 @@ export async function Footer() {
         <div>
           <h3 className="mb-3 text-sm font-semibold text-white">Platform</h3>
           <ul className="space-y-2 text-sm">
-            {[...siteConfig.nav, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>)}
+            {[...siteConfig.nav, { href: "/#faq", label: "FAQ" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>)}
           </ul>
         </div>
         <div>

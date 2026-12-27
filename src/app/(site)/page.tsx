@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { BookOpen, Download, PlayCircle, Dumbbell } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getCategories, getCourses, getVideos, getResources, getPrograms, getPracticeItems, getProjects, nameMap } from "@/lib/content";
+import { getCategories, getCourses, getVideos, getResources, getPrograms, getPracticeItems, getProjects, getFaqs, nameMap } from "@/lib/content";
 import { testimonials } from "@/data/testimonials";
 import { Button, Container, Section, SectionHeading, SubscribeButton, BookButton, SampleNote } from "@/components/ui";
 import { CategoryCard, CourseCard, ResourceCard, VideoCard } from "@/components/Cards";
@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
 export default async function Home() {
-  const [categories, courses, videos, resources, programs, practiceItems, projects] = await Promise.all([getCategories(), getCourses(), getVideos(), getResources(), getPrograms(), getPracticeItems(), getProjects()]);
+  const [categories, courses, videos, resources, programs, practiceItems, projects, faqs] = await Promise.all([getCategories(), getCourses(), getVideos(), getResources(), getPrograms(), getPracticeItems(), getProjects(), getFaqs()]);
   const names = nameMap(categories);
   return (
     <>
@@ -135,6 +135,21 @@ export default async function Home() {
         <Section className="bg-white">
           <SectionHeading eyebrow="Student feedback" title="What learners say" />
           <div className="grid gap-5 md:grid-cols-3">{testimonials.map((t) => <figure key={t.name} className="rounded-2xl bg-slate-50 p-6"><blockquote>“{t.quote}”</blockquote><figcaption className="mt-3 text-sm font-semibold">{t.name}, <span className="font-normal text-slate-500">{t.role}</span></figcaption></figure>)}</div>
+        </Section>
+      )}
+
+      {/* FAQ */}
+      {faqs.length > 0 && (
+        <Section id="faq" className="scroll-mt-16 bg-white">
+          <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
+          <div className="max-w-3xl space-y-3">
+            {faqs.map((f) => (
+              <details key={f.id} className="rounded-xl border border-slate-200 bg-white p-4">
+                <summary className="cursor-pointer font-semibold text-slate-900">{f.question}</summary>
+                <p className="mt-2 whitespace-pre-line text-slate-600">{f.answer}</p>
+              </details>
+            ))}
+          </div>
         </Section>
       )}
 
