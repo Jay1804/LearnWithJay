@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Practice Zone", description: "SQL ch
 export default async function Page() {
   const practiceItems = await getPracticeItems();
   return (<>
-    <PageHero eyebrow="Practice Zone" title="Learn by doing" subtitle="Hands-on SQL, Python, Excel, Power BI and business problems. Download datasets, try the task, then check hints and solutions." />
+    <PageHero eyebrow="Practice Zone" title="Learn by doing" subtitle="Hands-on SQL, Python, Excel, Power BI and business problems. Try the task, check your answer, and use hints when you need them." />
     <Section>
-      <p className="mb-6 rounded-xl bg-brand-50 p-4 text-sm text-brand-900">Run your solution in your own SQL tool, Python environment or Excel. In-browser code execution and automatic grading are planned for a later phase.</p>
+      <p className="mb-6 rounded-xl bg-brand-50 p-4 text-sm text-brand-900">Write and run SQL and Python right here, then press Check answer. For Excel and Power BI, download the practice file and follow the steps.</p>
       <PracticeBrowser items={practiceItems} />
     </Section>
   </>);

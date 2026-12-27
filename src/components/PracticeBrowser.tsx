@@ -1,58 +1,101 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Circle, Download, Lightbulb } from "lucide-react";
-import type { PracticeItem } from "@/lib/types";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Circle, Download, Lightbulb, PlayCircle } from "lucide-react";
+import type { PracticeItem, PracticeKind } from "@/lib/types";
 import { Badge, levelTone } from "./ui";
-import { Chips, Empty } from "./Filters";
+import { Empty } from "./Filters";
+import { CodeRunner } from "./CodeRunner";
 
-const kinds = ["SQL", "Python", "Excel", "Case Study", "Power BI", "Business Problem"];
-const KEY = "lwj-practice-done";
+const kinds: PracticeKind[] = ["SQL", "Python", "Excel", "Power BI", "Case Study", "Business Problem"];
+const order = { Beginner: 0, Intermediate: 1, Advanced: 2 };
+const DONE = "lwj-practice-done";
+const CODE = "lwj-practice-code";
 
-function PracticeCard({ p, done, toggle }: { p: PracticeItem; done: boolean; toggle: () => void }) {
+const load = <T,>(key: string, fallback: T): T => { try { return JSON.parse(localStorage.getItem(key) ?? "") as T; } catch { return fallback; } };
+const save = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+
+function Exercise({ p, done, setDone, code, setCode }: { p: PracticeItem; done: boolean; setDone: (v: boolean) => void; code: string; setCode: (v: string) => void }) {
   const [hint, setHint] = useState(0);
   const [showSol, setShowSol] = useState(false);
-  const [answer, setAnswer] = useState(p.starter ?? "");
+  const lang = p.kind === "SQL" ? "sql" : p.kind === "Python" ? "python" : null;
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-6">
+    <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Badge tone="blue">{p.kind}</Badge><Badge tone={levelTone(p.level)}>{p.level}</Badge>
-        <button onClick={toggle} className={`ml-auto inline-flex items-center gap-1 text-sm font-medium ${done ? "text-emerald-600" : "text-slate-500 hover:text-slate-800"}`} aria-pressed={done}>
+        <button onClick={() => setDone(!done)} aria-pressed={done} className={`ml-auto inline-flex items-center gap-1 text-sm font-medium ${done ? "text-emerald-600" : "text-slate-500 hover:text-slate-800"}`}>
           {done ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}{done ? "Completed" : "Mark complete"}
         </button>
       </div>
-      <h3 className="font-display text-lg font-bold text-slate-900">{p.title}</h3>
+      <h2 className="font-display text-xl font-bold text-slate-900">{p.title}</h2>
       <p className="mt-2 text-sm italic text-slate-600">{p.scenario}</p>
-      <p className="mt-2 text-sm text-slate-800"><strong>Task:</strong> {p.task}</p>
-      {p.starter !== undefined && (
-        <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} spellCheck={false} aria-label="Your solution" rows={Math.min(10, answer.split("\n").length + 1)}
-          className="mt-3 w-full rounded-xl bg-ink-900 p-3 font-mono text-sm text-slate-100 outline-none focus:ring-2 focus:ring-brand-500" />
-      )}
-      {hint > 0 && <ol className="mt-3 space-y-1 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{p.hints.slice(0, hint).map((h, i) => <li key={i}>💡 {h}</li>)}</ol>}
-      {showSol && p.solution && <pre className="mt-3 overflow-x-auto rounded-xl bg-ink-900 p-3 text-sm text-emerald-200"><code>{p.solution}</code></pre>}
+      <p className="mt-3 whitespace-pre-line text-sm text-slate-800"><strong>Task:</strong> {p.task}</p>
+      {!!p.steps?.length && <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-slate-700">{p.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
+      {lang === "sql" && <p className="mt-3 rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-600">orders(order_id, order_date, customer, region, product, category, quantity, unit_price)<br />employees(emp_id, name, department, salary, hire_date, manager_id)</p>}
       <div className="mt-4 flex flex-wrap gap-2">
-        {hint < p.hints.length && <button onClick={() => setHint(hint + 1)} className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-3 py-2 text-sm font-medium text-amber-900 hover:bg-amber-200"><Lightbulb className="h-4 w-4" />Hint ({hint}/{p.hints.length})</button>}
-        {p.solution && <button onClick={() => setShowSol(!showSol)} className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-200">{showSol ? "Hide" : "Reveal"} solution</button>}
-        {p.datasetFile && <a href={p.datasetFile} download className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"><Download className="h-4 w-4" />Dataset</a>}
+        {p.videoId && <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(p.videoId)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700"><PlayCircle className="h-4 w-4" />Watch the lesson</a>}
+        {p.datasetFile && <a href={p.datasetFile} download className="inline-flex items-center gap-1 rounded-lg border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50"><Download className="h-4 w-4" />Practice file</a>}
+      </div>
+      {lang && <CodeRunner lang={lang} code={code} starter={p.starter ?? ""} solution={p.solution} tests={p.tests} onChange={setCode} onCorrect={() => setDone(true)} />}
+      {hint > 0 && <ol className="mt-3 space-y-1 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{p.hints.slice(0, hint).map((h, i) => <li key={i}>💡 {h}</li>)}</ol>}
+      {showSol && p.solution && <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-xl bg-ink-900 p-3 text-sm text-emerald-200"><code>{p.solution}</code></pre>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {hint < (p.hints?.length ?? 0) && <button onClick={() => setHint(hint + 1)} className="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-3 py-2 text-sm font-medium text-amber-900 hover:bg-amber-200"><Lightbulb className="h-4 w-4" />Hint ({hint}/{p.hints.length})</button>}
+        {p.solution && <button onClick={() => setShowSol(!showSol)} className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-200">{showSol ? "Hide" : "Show"} solution</button>}
       </div>
     </article>
   );
 }
 
 export function PracticeBrowser({ items }: { items: PracticeItem[] }) {
-  const [kind, setKind] = useState("all");
-  const [level, setLevel] = useState("all");
-  const [done, setDone] = useState<string[]>([]);
-  useEffect(() => { try { setDone(JSON.parse(localStorage.getItem(KEY) ?? "[]")); } catch {} }, []);
-  const toggle = (id: string) => setDone((d) => { const n = d.includes(id) ? d.filter((x) => x !== id) : [...d, id]; localStorage.setItem(KEY, JSON.stringify(n)); return n; });
-  const list = useMemo(() => items.filter((i) => (kind === "all" || i.kind === kind) && (level === "all" || i.level === level)), [items, kind, level]);
+  const tabs = kinds.filter((k) => items.some((i) => i.kind === k));
+  const inKind = (k: PracticeKind) => items.filter((i) => i.kind === k).sort((a, b) => order[a.level] - order[b.level]);
+  const [kind, setKind] = useState<PracticeKind>(tabs[0]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [done, setDoneList] = useState<string[]>([]);
+  const [codes, setCodes] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    setDoneList(load(DONE, []));
+    setCodes(load(CODE, {}));
+    const linked = items.find((i) => `#${i.id}` === window.location.hash);
+    if (linked) { setKind(linked.kind); setSelected(linked.id); }
+  }, [items]);
+
+  if (!tabs.length) return <Empty text="No exercises yet." />;
+  const list = inKind(kind);
+  const current = list.find((i) => i.id === selected) ?? list[0];
+  const completed = list.filter((i) => done.includes(i.id)).length;
+  const open = (id: string) => { setSelected(id); window.history.replaceState(null, "", `#${id}`); };
+  const setDone = (id: string, value: boolean) => setDoneList((d) => { const n = value ? [...new Set([...d, id])] : d.filter((x) => x !== id); save(DONE, n); return n; });
+  const setCode = (id: string, value: string) => setCodes((c) => { const n = { ...c, [id]: value }; save(CODE, n); return n; });
+
   return (
     <div>
-      <div className="mb-6 space-y-4">
-        <Chips value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, ...kinds.map((k) => ({ value: k, label: k }))]} />
-        <Chips value={level} onChange={setLevel} options={[{ value: "all", label: "All levels" }, ...["Beginner", "Intermediate", "Advanced"].map((k) => ({ value: k, label: k }))]} />
-        <p className="text-sm text-slate-500">Progress: {done.filter((d) => items.some((i) => i.id === d)).length} / {items.length} completed (saved in your browser)</p>
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Topics">
+        {tabs.map((k) => (
+          <button key={k} role="tab" aria-selected={k === kind} onClick={() => { setKind(k); setSelected(null); }}
+            className={`rounded-xl px-4 py-2 text-sm font-semibold ${k === kind ? "bg-brand-600 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"}`}>
+            {k} <span className="opacity-70">{inKind(k).filter((i) => done.includes(i.id)).length}/{inKind(k).length}</span>
+          </button>
+        ))}
       </div>
-      {list.length ? <div className="grid gap-5 lg:grid-cols-2">{list.map((p) => <PracticeCard key={p.id} p={p} done={done.includes(p.id)} toggle={() => toggle(p.id)} />)}</div> : <Empty text="No exercises match these filters." />}
+      <div className="mb-5">
+        <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-emerald-500 transition-all" style={{ width: `${(completed / list.length) * 100}%` }} /></div>
+        <p className="mt-1 text-xs text-slate-500">{completed} of {list.length} {kind} exercises completed (saved in your browser)</p>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <ol className="max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 lg:max-h-[640px]">
+          {list.map((p, n) => (
+            <li key={p.id}>
+              <button onClick={() => open(p.id)} aria-current={p.id === current.id} className={`flex w-full items-start gap-2 rounded-xl p-3 text-left text-sm ${p.id === current.id ? "bg-brand-50" : "hover:bg-slate-50"}`}>
+                {done.includes(p.id) ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />}
+                <span><span className="block font-medium text-slate-900">{n + 1}. {p.title}</span><span className="text-xs text-slate-500">{p.level}</span></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <Exercise key={current.id} p={current} done={done.includes(current.id)} setDone={(v) => setDone(current.id, v)} code={codes[current.id] ?? current.starter ?? ""} setCode={(v) => setCode(current.id, v)} />
+      </div>
     </div>
   );
 }

@@ -75,7 +75,13 @@ export interface PracticeItem {
   hints: string[];
   solution?: string; // shown on reveal
   solutionLang?: string;
-  datasetFile?: string; // /downloads/...
+  datasetFile?: string;
+  /** Numbered instructions shown under the task. */
+  steps?: string[];
+  /** Python assert statements used by "Check answer". SQL compares with the solution instead. */
+  tests?: string;
+  /** Related YouTube video. */
+  videoId?: string; // /downloads/...
   starter?: string; // starter code
   /**
    * Future: automatic evaluation. A grader endpoint (FastAPI) would receive the learner's
