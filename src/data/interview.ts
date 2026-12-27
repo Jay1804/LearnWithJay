@@ -1,4 +1,5 @@
 import type { InterviewQuestion } from "@/lib/types";
+import { bankQuestions } from "./interviewBank";
 
 /** Add questions by copying an object. topic = a category slug or "scenario". */
 export const interviewQuestions: InterviewQuestion[] = [
@@ -22,6 +23,7 @@ export const interviewQuestions: InterviewQuestion[] = [
   { id: "i18", topic: "agentic-ai", difficulty: "Advanced", question: "How would you make an agent reliable in production?", answer: "Narrow tool permissions, validate tool inputs/outputs, add retries and timeouts, log traces, evaluate on test tasks, and keep a human in the loop for risky actions.", tags: ["production"] },
   { id: "i19", topic: "scenario", difficulty: "Intermediate", question: "Sales dropped 10% last month. How do you investigate?", answer: "Verify the data is correct; segment by region, product, channel and customer type; compare to seasonality; check pricing, stock and marketing changes; isolate the driver and quantify its impact before recommending action.", tags: ["root cause"] },
   { id: "i20", topic: "scenario", difficulty: "Advanced", question: "How would you measure the success of a new feature?", answer: "Define a primary metric and guardrails, design an A/B test with adequate sample size, run it, check statistical significance and segment effects, then decide with business context.", tags: ["experimentation"] },
+  ...bankQuestions,
 ];
 
 export const interviewTopics = [
