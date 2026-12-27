@@ -17,7 +17,7 @@ export function Header() {
         <Logo />
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {siteConfig.nav.map((n) => (
-            <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${active(n.href) ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"}`}>{n.label}</Link>
+            <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${active(n.href) ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"}`}>{n.label}</Link>
           ))}
         </nav>
         <div className="hidden items-center gap-2 xl:flex">

@@ -38,6 +38,7 @@ export const siteConfig = {
     { href: "/interview-prep", label: "Interview Prep" },
     { href: "/job-ready", label: "Job-Ready" },
     { href: "/book-1on1", label: "1-on-1" },
+    { href: "/#live-projects", label: "Live Projects" },
   ],
 } as const;
 

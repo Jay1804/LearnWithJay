@@ -95,7 +95,7 @@ export default async function Home() {
       </Section>
 
       {/* Projects */}
-      <Section dark>
+      <Section dark id="live-projects" className="scroll-mt-16">
         <SectionHeading dark eyebrow="Live Projects" title="Build things that matter" subtitle={`${practiceItems.length} practice exercises and real-world projects across every category.`} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
